@@ -44,6 +44,20 @@
       "restart": "unless-stopped"
     },
     {
+      "service": "ccna-mentor",
+      "container_name": "ccna-mentor",
+      "project": "ccna-mentor",
+      "image": "ccna-mentor:latest",
+      "status": "running",
+      "networks": [
+        "ccna-mentor_default"
+      ],
+      "ports": [
+        "8787:8787/tcp"
+      ],
+      "restart": "unless-stopped"
+    },
+    {
       "service": "character-gallery-api",
       "container_name": "character-gallery-api",
       "project": "character-gallery",
