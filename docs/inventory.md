@@ -7,8 +7,8 @@
 | Metric | Count |
 | ------ | ----- |
 | Physical Nodes | 4 (4 synced live) |
-| Docker Services | 19 |
-| Docker Networks | 7 (`bridge`, `dragored`, `forgejo_default`, `kavita_default`, `monitoring_default`, `outerwilds`, `proxy_net`) |
+| Docker Services | 20 |
+| Docker Networks | 8 (`bridge`, `ccna-mentor_default`, `dragored`, `forgejo_default`, `kavita_default`, `monitoring_default`, `outerwilds`, `proxy_net`) |
 | NGINX Reverse Proxy Routes | 4 |
 | Prometheus Scrape Jobs | 4 (`30s` interval) |
 | Custom Systemd Timers | 3 |
@@ -69,10 +69,13 @@ flowchart LR
   end
   subgraph node_rpi4["rpi4 — Debian GNU/Linux 13 (trixie)"]
     net_rpi4_bridge{{"bridge"}}
+    net_rpi4_ccna_mentor_default{{"ccna-mentor_default"}}
     net_rpi4_dragored{{"dragored"}}
     net_rpi4_proxy_net{{"proxy_net"}}
     svc_rpi4_adguard_home["adguard-home (adguard)"]
     svc_rpi4_adguard_home --- net_rpi4_proxy_net
+    svc_rpi4_ccna_mentor["ccna-mentor"]
+    svc_rpi4_ccna_mentor --- net_rpi4_ccna_mentor_default
     svc_rpi4_character_gallery_api["character-gallery-api"]
     svc_rpi4_character_gallery_api --- net_rpi4_dragored
     svc_rpi4_cloudflared["cloudflared (cloudflare-tunnel)"]
@@ -119,6 +122,7 @@ flowchart LR
 | `rpi-4` | `node-exporter` | `node-exporter` | `prom/node-exporter` | `proxy_net` | — | `unless-stopped` | [compose](../docker-compose/monitoring/compose.yaml) |
 | `rpi-4` | `postgres-exporter` | `postgres-exporter` | `prometheuscommunity/postgres-exporter` | `proxy_net`, `dragored` | — | `unless-stopped` | [compose](../docker-compose/monitoring/compose.yaml) |
 | `rpi4` | `adguard-home` | `adguard` | `adguard/adguardhome` | `proxy_net` | `3000:3000/tcp`, `53:53/tcp`, `53:53/udp`, `784:784/udp`, `853:853/udp` | `unless-stopped` | live (`running`) |
+| `rpi4` | `ccna-mentor` | `ccna-mentor` | `ccna-mentor:latest` | `ccna-mentor_default` | `8787:8787/tcp` | `unless-stopped` | live (`running`) |
 | `rpi4` | `character-gallery-api` | `character-gallery-api` | `character-gallery-api:latest` | `dragored` | `8080:8080/tcp` | `unless-stopped` | live (`running`) |
 | `rpi4` | `cloudflared` | `cloudflare-tunnel` | `cloudflare/cloudflared:latest` | `dragored` | — | `unless-stopped` | live (`running`) |
 | `rpi4` | `ddns-updater` | `ddns-updater` | `ghcr.io/qdm12/ddns-updater` | `bridge` | `8050:8000/tcp` | `always` | live (`running`) |

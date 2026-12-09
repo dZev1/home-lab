@@ -78,10 +78,13 @@ flowchart LR
   end
   subgraph node_rpi4["rpi4 — Debian GNU/Linux 13 (trixie)"]
     net_rpi4_bridge{{"bridge"}}
+    net_rpi4_ccna_mentor_default{{"ccna-mentor_default"}}
     net_rpi4_dragored{{"dragored"}}
     net_rpi4_proxy_net{{"proxy_net"}}
     svc_rpi4_adguard_home["adguard-home (adguard)"]
     svc_rpi4_adguard_home --- net_rpi4_proxy_net
+    svc_rpi4_ccna_mentor["ccna-mentor"]
+    svc_rpi4_ccna_mentor --- net_rpi4_ccna_mentor_default
     svc_rpi4_character_gallery_api["character-gallery-api"]
     svc_rpi4_character_gallery_api --- net_rpi4_dragored
     svc_rpi4_cloudflared["cloudflared (cloudflare-tunnel)"]
@@ -132,6 +135,7 @@ flowchart LR
 | `rpi-4` | `node-exporter` | `prom/node-exporter` | `proxy_net` | Host OS & hardware metrics exporter | [docs](docs/monitoring.md) |
 | `rpi-4` | `postgres-exporter` | `prometheuscommunity/postgres-exporter` | `proxy_net`, `dragored` | PostgreSQL metrics exporter for Prometheus | [docs](docs/monitoring.md) |
 | `rpi4` | `adguard-home` | `adguard/adguardhome` | `proxy_net` | Internal DNS + ad blocking (DoQ) | [docs](docs/networking.md) |
+| `rpi4` | `ccna-mentor` | `ccna-mentor:latest` | `ccna-mentor_default` | — | — |
 | `rpi4` | `character-gallery-api` | `character-gallery-api:latest` | `dragored` | RPG characters CRUD API (Go) | [repo](https://github.com/dZev1/character-gallery-api) |
 | `rpi4` | `cloudflared` | `cloudflare/cloudflared:latest` | `dragored` | Selective public exposure without open ports | [docs](docs/networking.md) |
 | `rpi4` | `ddns-updater` | `ghcr.io/qdm12/ddns-updater` | `bridge` | Dynamic DNS updater for Minecraft server | [docs](docs/networking.md) |
