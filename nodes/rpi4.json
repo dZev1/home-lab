@@ -4,7 +4,7 @@
   "role": "Networking",
   "system": {
     "os": "Debian GNU/Linux 13 (trixie)",
-    "kernel": "6.18.60+rpt-rpi-v8",
+    "kernel": "6.18.65+rpt-rpi-v8",
     "arch": "aarch64",
     "cpu": "Raspberry Pi 4 Model B Rev 1.1",
     "cpu_cores": 4,
@@ -123,7 +123,7 @@
         "443:443/udp",
         "80:80/tcp"
       ],
-      "restart": "no"
+      "restart": "unless-stopped"
     },
     {
       "service": "node-exporter",
