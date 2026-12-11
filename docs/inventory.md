@@ -127,7 +127,7 @@ flowchart LR
 | `rpi4` | `cloudflared` | `cloudflare-tunnel` | `cloudflare/cloudflared:latest` | `dragored` | — | `unless-stopped` | live (`running`) |
 | `rpi4` | `ddns-updater` | `ddns-updater` | `ghcr.io/qdm12/ddns-updater` | `bridge` | `8050:8000/tcp` | `always` | live (`running`) |
 | `rpi4` | `grafana` | `grafana` | `grafana/grafana-oss` | `proxy_net` | — | `unless-stopped` | live (`running`) |
-| `rpi4` | `nginx` | `nginx-proxy` | `nginx:1.30.7-alpine3.24` | `proxy_net` | `443:443/tcp`, `443:443/udp`, `80:80/tcp` | `no` | live (`running`) |
+| `rpi4` | `nginx` | `nginx-proxy` | `nginx:1.30.7-alpine3.24` | `proxy_net` | `443:443/tcp`, `443:443/udp`, `80:80/tcp` | `unless-stopped` | live (`running`) |
 | `rpi4` | `node-exporter` | `node-exporter` | `prom/node-exporter` | `proxy_net` | — | `unless-stopped` | live (`running`) |
 | `rpi4` | `portainer` | `portainer` | `portainer/portainer-ce:lts` | `bridge` | `8000:8000/tcp`, `9443:9443/tcp` | `always` | live (`running`) |
 | `rpi4` | `prometheus` | `prometheus` | `prom/prometheus:main` | `dragored`, `proxy_net` | — | `unless-stopped` | live (`running`) |
