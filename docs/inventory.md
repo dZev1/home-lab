@@ -11,7 +11,7 @@
 | Docker Networks | 8 (`bridge`, `ccna-mentor_default`, `dragored`, `forgejo_default`, `kavita_default`, `monitoring_default`, `outerwilds`, `proxy_net`) |
 | NGINX Reverse Proxy Routes | 4 |
 | Prometheus Scrape Jobs | 4 (`30s` interval) |
-| Custom Systemd Timers | 4 |
+| Custom Systemd Timers | 6 |
 
 ## Nodes & Hardware
 
@@ -38,6 +38,7 @@ flowchart LR
     hs_deskmini_1["host: OpenSSH"]
     hs_deskmini_2["host: UFW Firewall"]
     tm_deskmini_0["timer: homelab-docs (*-*-* 04:00:00)"]
+    tm_deskmini_1["timer: homelab-update (Sun *-*-* 03:00:00)"]
   end
   subgraph node_mac_mini["Mac Mini — Debian GNU/Linux 13 (trixie)"]
     net_mac_mini_forgejo_default{{"forgejo_default"}}
@@ -99,6 +100,7 @@ flowchart LR
     hs_rpi4_1["host: OpenSSH"]
     hs_rpi4_2["host: Tailscale"]
     tm_rpi4_0["timer: homelab-docs (*-*-* 04:00:00)"]
+    tm_rpi4_1["timer: homelab-update (Sun *-*-* 03:15:00)"]
   end
   svc_rpi4_nginx -. "HTTPS adguard.domain" .-> svc_rpi4_adguard_home
   svc_rpi4_nginx -. "HTTPS grafana.domain" .-> svc_rpi4_grafana
@@ -157,6 +159,8 @@ flowchart LR
 | Node | Timer | Schedule | Enabled | Description |
 | ---- | ----- | -------- | ------- | ----------- |
 | `deskmini` | `homelab-docs` | `*-*-* 04:00:00` | `enabled` | Daily Home Lab inventory sync |
+| `deskmini` | `homelab-update` | `Sun *-*-* 03:00:00` | `enabled` | Run weekly local Debian update and reboot |
 | `mac-mini` | `homelab-docs` | `*-*-* 04:00:00` | `enabled` | Daily Home Lab inventory sync |
 | `mac-mini` | `homelab-update` | `Sun *-*-* 03:00:00` | `enabled` | Run weekly local Debian update and reboot |
 | `rpi4` | `homelab-docs` | `*-*-* 04:00:00` | `enabled` | Daily Home Lab inventory sync |
+| `rpi4` | `homelab-update` | `Sun *-*-* 03:15:00` | `enabled` | Run weekly local Debian update and reboot |

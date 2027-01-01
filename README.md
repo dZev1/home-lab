@@ -47,6 +47,7 @@ flowchart LR
     hs_deskmini_1["host: OpenSSH"]
     hs_deskmini_2["host: UFW Firewall"]
     tm_deskmini_0["timer: homelab-docs (*-*-* 04:00:00)"]
+    tm_deskmini_1["timer: homelab-update (Sun *-*-* 03:00:00)"]
   end
   subgraph node_mac_mini["Mac Mini — Debian GNU/Linux 13 (trixie)"]
     net_mac_mini_forgejo_default{{"forgejo_default"}}
@@ -108,6 +109,7 @@ flowchart LR
     hs_rpi4_1["host: OpenSSH"]
     hs_rpi4_2["host: Tailscale"]
     tm_rpi4_0["timer: homelab-docs (*-*-* 04:00:00)"]
+    tm_rpi4_1["timer: homelab-update (Sun *-*-* 03:15:00)"]
   end
   svc_rpi4_nginx -. "HTTPS adguard.domain" .-> svc_rpi4_adguard_home
   svc_rpi4_nginx -. "HTTPS grafana.domain" .-> svc_rpi4_grafana
