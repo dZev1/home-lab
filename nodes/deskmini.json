@@ -22,6 +22,12 @@
       "schedule": "*-*-* 04:00:00",
       "description": "Daily Home Lab inventory sync",
       "enabled": "enabled"
+    },
+    {
+      "name": "homelab-update",
+      "schedule": "Sun *-*-* 03:00:00",
+      "description": "Run weekly local Debian update and reboot",
+      "enabled": "enabled"
     }
   ],
   "docker_containers": [
