@@ -62,6 +62,7 @@ flowchart LR
     hs_mac_mini_2["host: OpenSSH"]
     hs_mac_mini_3["host: WireGuard"]
     tm_mac_mini_0["timer: homelab-docs (*-*-* 04:00:00)"]
+    tm_mac_mini_1["timer: homelab-update (Sun *-*-* 03:00:00)"]
   end
   subgraph node_rpi_4["Raspberry Pi 4 (4GB) — Debian GNU/Linux 13 (trixie)"]
     net_rpi_4_dragored{{"dragored"}}

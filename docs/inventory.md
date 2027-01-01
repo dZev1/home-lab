@@ -11,7 +11,7 @@
 | Docker Networks | 8 (`bridge`, `ccna-mentor_default`, `dragored`, `forgejo_default`, `kavita_default`, `monitoring_default`, `outerwilds`, `proxy_net`) |
 | NGINX Reverse Proxy Routes | 4 |
 | Prometheus Scrape Jobs | 4 (`30s` interval) |
-| Custom Systemd Timers | 3 |
+| Custom Systemd Timers | 4 |
 
 ## Nodes & Hardware
 
@@ -53,6 +53,7 @@ flowchart LR
     hs_mac_mini_2["host: OpenSSH"]
     hs_mac_mini_3["host: WireGuard"]
     tm_mac_mini_0["timer: homelab-docs (*-*-* 04:00:00)"]
+    tm_mac_mini_1["timer: homelab-update (Sun *-*-* 03:00:00)"]
   end
   subgraph node_rpi_4["Raspberry Pi 4 (4GB) — Debian GNU/Linux 13 (trixie)"]
     net_rpi_4_dragored{{"dragored"}}
@@ -157,4 +158,5 @@ flowchart LR
 | ---- | ----- | -------- | ------- | ----------- |
 | `deskmini` | `homelab-docs` | `*-*-* 04:00:00` | `enabled` | Daily Home Lab inventory sync |
 | `mac-mini` | `homelab-docs` | `*-*-* 04:00:00` | `enabled` | Daily Home Lab inventory sync |
+| `mac-mini` | `homelab-update` | `Sun *-*-* 03:00:00` | `enabled` | Run weekly local Debian update and reboot |
 | `rpi4` | `homelab-docs` | `*-*-* 04:00:00` | `enabled` | Daily Home Lab inventory sync |
